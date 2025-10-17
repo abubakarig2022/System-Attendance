@@ -642,16 +642,16 @@
 
         <div class="main-panel">
             <div class="tabs">
-                <button class="tab active" onclick="switchTab('mark')">
+                <button class="tab active" onclick="switchTab(this, 'mark')">
                     🔍 Mark Attendance
                 </button>
-                <button class="tab" onclick="switchTab('register')">
+                <button class="tab" onclick="switchTab(this, 'register')">
                     ➕ Register Student
                 </button>
-                <button class="tab" onclick="switchTab('records')">
+                <button class="tab" onclick="switchTab(this, 'records')">
                     📋 View Records
                 </button>
-                <button class="tab" onclick="switchTab('students')">
+                <button class="tab" onclick="switchTab(this, 'students')">
                     👥 All Students
                 </button>
             </div>
@@ -839,14 +839,13 @@
             day: 'numeric'
         });
 
-        // Load data when page loads
-        window.addEventListener('load', loadData);
+        // Initialization handled at the end of script
 
-        function switchTab(tabName) {
+        function switchTab(tabButton, tabName) {
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             
-            event.target.classList.add('active');
+            tabButton.classList.add('active');
             document.getElementById(tabName + 'Tab').classList.add('active');
             
             if (tabName === 'mark') {
